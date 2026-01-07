@@ -23,11 +23,13 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-white w-full max-w-md rounded-lg p-6">
+        <div className="flex items-center justify-center mb-6 gap-2">
+        <div className={`w-8 h-2 rounded-full ${step === 1 ? 'bg-indigo-600' : 'bg-gray-300'}`}></div>
+        <div className={`w-8 h-2 rounded-full ${step === 2 ? 'bg-indigo-600' : 'bg-gray-300'}`}></div>
+        </div>
         <h2 className="text-xl font-semibold mb-4 text-gray-700 text-center">
         Crear asistente
-        </h2>
-
-        
+        </h2>  
 
         {step === 1 && (
         <>
@@ -45,7 +47,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black text-gray-700"
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700"
                 />
             </div>
 
@@ -56,7 +58,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 <select
                 value={language}
                 onChange={e => setLanguage(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black text-gray-700"
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700"
                 >
                 <option value="">Selecciona un idioma</option>
                 <option value="Español">Español</option>
@@ -72,7 +74,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 <select
                 value={tone}
                 onChange={e => setTone(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black text-gray-700"
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700"
                 >
                 <option value="">Selecciona un tono</option>
                 <option value="Formal">Formal</option>
@@ -86,7 +88,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
             <div className="mt-6 flex justify-between">
             <button
                 onClick={onClose}
-                className="text-sm text-gray-600 hover:text-black"
+                className="text-sm text-gray-600 hover:text-black cursor-pointer"
             >
                 Cancelar
             </button>
@@ -105,7 +107,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 setError('');
                 setStep(2);
                 }}
-                className="bg-black text-white px-4 py-2 rounded"
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-5 py-2 rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
             >
                 Siguiente
             </button>
@@ -134,7 +136,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 type="number"
                 value={shortPct}
                 onChange={e => setShortPct(Number(e.target.value))}
-                className="w-full border rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-1 focus:ring-black"
+                className="w-full border rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
             </div>
 
@@ -146,7 +148,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 type="number"
                 value={mediumPct}
                 onChange={e => setMediumPct(Number(e.target.value))}
-                className="w-full border rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-1 focus:ring-black"
+                className="w-full border rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
             </div>
 
@@ -158,7 +160,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 type="number"
                 value={longPct}
                 onChange={e => setLongPct(Number(e.target.value))}
-                className="w-full border rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-1 focus:ring-black"
+                className="w-full border rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
             </div>
 
@@ -209,7 +211,7 @@ export default function AssistantModal({ onClose, onSave, assistant }: Props) {
                 onSave(newAssistant);
                 onClose();
                 }}
-                className="bg-black text-white px-4 py-2 rounded cursor-pointer"
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-5 py-2 rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
             >
                 Guardar
             </button>

@@ -1,36 +1,11 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Esta aplicación es un entorno interactivo para crear, entrenar y probar asistentes de inteligencia artificial de manera local en el navegador. Al abrir la app, el usuario llega a la página principal donde se listan todos los asistentes creados previamente, leyendo su información desde el almacenamiento local del navegador. Si no hay ningún asistente creado, se muestra el respectivo mensaje. Desde esta vista se puede crear un nuevo asistente mediante un modal que guía al usuario en un flujo de dos pasos: primero se definen los datos básicos como nombre, idioma y tono de comunicación, con validaciones que aseguran que los campos estén completos y el nombre tenga al menos tres caracteres; luego se configura la longitud de las respuestas del asistente en porcentajes de cortas, medias y largas, asegurando que la suma sea exactamente 100, y se puede habilitar la opción de respuestas por audio. Cada asistente creado se almacena en localStorage y se refleja inmediatamente en la lista principal, donde también se pueden editar sus propiedades o eliminarlo de manera definitiva.
 
-## Getting Started
+Al seleccionar la opción de entrenar un asistente, la app redirige a una página específica de entrenamiento donde se puede definir el comportamiento del asistente. En esta vista, el usuario puede escribir reglas directamente en un área de texto o arrastrar archivos que complementen su entrenamiento. Al iniciar el entrenamiento, la aplicación simula un proceso de aprendizaje mediante un breve retardo, tras el cual el asistente queda listo para interactuar. Solo después de completar este paso se activa el chat simulado, donde el usuario puede enviar mensajes y recibir respuestas predefinidas del asistente, con un flujo controlado que permite ver cómo respondería en un entorno real, respetando los mensajes previos y alternando respuestas automáticas.
 
-First, run the development server:
+Visualmente, la aplicación utiliza un diseño moderno con gradientes de fondo, tarjetas para cada asistente y botones destacados con efectos de transición y sombreado, mientras que las fuentes se han personalizado para ofrecer claridad y consistencia en títulos y botones. La estructura general mantiene la aplicación centrada, limpia y accesible, asegurando que todas las interacciones sean inmediatas y que los cambios en los asistentes se reflejen en tiempo real, todo sin necesidad de un backend, aprovechando la persistencia local y la flexibilidad de React y Next.js.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Es un frontend limpio, responsivo, intuitivo y fácil de escalar a la hora de desplegar y consumir datos por medio de API. Partes de los componentes son reutilizables y algunos totalmente reutilizables, como los cards de cada asistente.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El tiempo dedicado al proytecto fue de 8 horas el día 6 de enero con breves pausas activas, elaborando los componentes y las vistas, priorizando el primer dpía el funcionamiento y estructura de la app, incluyendo el localstorage y el flujo; 4.5 horas el día 7 de enero, dando los toques estéticos y efectos visuales, priorizando la sobriedad e intuición para mejorar la navegación y experiencia del cliente. Mi último paso era elaborar un chat más interactivo, usando aalguna API de Open AI o Luis de Microsoft, sin embargo la investigación tardaría más de lo que disponía de tiempo restante, así que iteré 5 respuestas ante cualquier interacción del chat, el cual funciona luego de entrenar el asistente IA. Por último lo que no pude hacer fue mejorar un poco el almacenamiento del entrenamiento del asistente y la interacción del usuario con el chat. También dejé por fuera por cuestiones de tiempo el elaborar unos modales de alerta más estéticos, por ello usé algunos de Javascript.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para probar la aplicación, primero clona el repositorio en tu máquina local usando git clone y accede a la carpeta del proyecto. Una vez dentro, instala todas las dependencias necesarias ejecutando npm install y luego levanta la aplicación en modo desarrollo con npm run dev. Por defecto, la aplicación estará disponible en http://localhost:3000, desde donde podrás interactuar con la interfaz, crear nuevos asistentes, entrenarlos y probar su chat de manera local. Si se usa Linux, se debe usar el comando npm run dev -- --webpack puesto que la librería aún tiene problemas con Linux (que fue el que usé yo)

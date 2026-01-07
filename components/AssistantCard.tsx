@@ -34,7 +34,7 @@ export default function AssistantCard({ assistant, onDelete, onEdit }: Props) {
         <button
         title="Entrenar asistente"
         onClick={() => router.push(`/assistants/${assistant.id}/train`)}
-        className="text-gray-500 hover:text-green-600 transition"
+        className="text-gray-500 hover:text-green-600 transition transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
         >
         <Dumbbell size={25} />
         </button>
@@ -42,15 +42,15 @@ export default function AssistantCard({ assistant, onDelete, onEdit }: Props) {
         <button
           title="Editar asistente"
           onClick={() => onEdit(assistant)}
-          className="text-gray-500 hover:text-indigo-600 transition"
+          className="text-gray-500 hover:text-indigo-600 transition transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
         >
           <Pencil size={25} />
         </button>
 
         <button
-          title="Eliminar asistente"
+          title="Eliminar asistente"  
           onClick={() => onDelete(assistant.id)}
-          className="text-gray-500 hover:text-red-600 transition"
+          className="text-gray-500 hover:text-red-600 transition transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
         >
           <Trash2 size={25} />
         </button>
